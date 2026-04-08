@@ -1,0 +1,353 @@
+/* ── Sol De Coral · Admin Theme ── */
+
+/* =============================================
+   1. BRAND TOKENS — override Payload CSS vars
+   ============================================= */
+
+:root,
+[data-theme='light'] {
+  /* Backgrounds */
+  --theme-bg: #f7f4ef;
+  --theme-bg-color: #f7f4ef;
+  --theme-input-bg: #faf8f4;
+
+  /* Elevated surfaces */
+  --theme-elevation-0: #f7f4ef;
+  --theme-elevation-50: #f3efe8;
+  --theme-elevation-100: #ece8e0;
+  --theme-elevation-150: #e6e0d6;
+  --theme-elevation-200: #ddd7cc;
+  --theme-elevation-250: #d4cdc2;
+  --theme-elevation-300: #c4bcb0;
+  --theme-elevation-400: #a8a092;
+  --theme-elevation-500: #8c8476;
+  --theme-elevation-600: #706a5e;
+  --theme-elevation-700: #57524a;
+  --theme-elevation-800: #3d3a35;
+  --theme-elevation-900: #292524;
+  --theme-elevation-950: #1c1917;
+  --theme-elevation-1000: #0c0a09;
+
+  /* Text */
+  --theme-text: #292524;
+
+  /* Accent / primary — warm stone */
+  --theme-success-500: #57754e;
+  --theme-success-600: #486840;
+
+  --theme-error-500: #b35a50;
+  --theme-error-600: #9e4a40;
+
+  /* Borders */
+  --theme-border-color: #e0dbd3;
+}
+
+/* =============================================
+   2. GLOBAL TYPOGRAPHY
+   ============================================= */
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+    'Helvetica Neue', Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* =============================================
+   3. TOP NAV / HEADER
+   ============================================= */
+
+.app-header {
+  background: #f7f4ef !important;
+  border-bottom: 1px solid #e6e0d6;
+}
+
+/* =============================================
+   4. SIDEBAR NAV
+   ============================================= */
+
+.nav {
+  background: #f3efe8 !important;
+  border-right: 1px solid #e6e0d6;
+}
+
+.nav__brand {
+  img {
+    object-fit: contain;
+  }
+}
+
+.nav-group__toggle,
+.nav__link {
+  border-radius: 8px;
+  transition: background-color 0.15s ease;
+
+  &:hover {
+    background-color: #ece8e0;
+  }
+
+  &.active {
+    background-color: #e6e0d6;
+    font-weight: 500;
+  }
+}
+
+/* =============================================
+   5. CARDS & SURFACES
+   ============================================= */
+
+.card {
+  border-radius: 12px;
+  border-color: #e0dbd3;
+  background: #faf8f4;
+}
+
+/* =============================================
+   6. BUTTONS — warm stone palette
+   ============================================= */
+
+.btn {
+  border-radius: 9999px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  transition: all 0.15s ease;
+}
+
+/* =============================================
+   7. FORM FIELDS
+   ============================================= */
+
+.field-type input,
+.field-type textarea,
+.field-type select {
+  border-radius: 10px;
+  border-color: #ddd7cc;
+  background: #faf8f4;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+
+  &:focus {
+    border-color: #a8a092;
+    box-shadow: 0 0 0 2px rgba(168, 160, 146, 0.18);
+  }
+}
+
+/* =============================================
+   8. LOGIN PAGE — beach hero branded
+   ============================================= */
+
+.template-minimal {
+  position: relative;
+  background: #3d3835 !important;
+  min-height: 100vh;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url('/hero-beach.jpg') center / cover no-repeat;
+    opacity: 0.35;
+    z-index: 0;
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      175deg,
+      rgba(247, 244, 239, 0.6) 0%,
+      rgba(61, 56, 53, 0.5) 100%
+    );
+    z-index: 0;
+  }
+
+  .template-minimal__wrap {
+    position: relative;
+    z-index: 1;
+    background: rgba(255, 255, 255, 0.92) !important;
+    backdrop-filter: blur(24px) saturate(1.2);
+    border-radius: 20px;
+    padding: 2.75rem 2.25rem 2.25rem;
+    box-shadow:
+      0 12px 48px rgba(0, 0, 0, 0.14),
+      0 2px 6px rgba(0, 0, 0, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    max-width: 420px !important;
+  }
+}
+
+/* Brand logo on login */
+.login__brand {
+  margin-bottom: 0.75rem !important;
+}
+
+.sol-logo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.625rem;
+
+  img {
+    width: 72px;
+    height: 72px;
+    object-fit: contain;
+  }
+
+  span {
+    font-size: 1.1rem;
+    font-weight: 300;
+    letter-spacing: 0.14em;
+    color: #292524;
+  }
+}
+
+/* Before-login tagline */
+.sol-before-login {
+  text-align: center;
+  margin-bottom: 1.25rem;
+
+  p {
+    font-size: 0.8125rem;
+    font-weight: 400;
+    color: #78716c;
+    letter-spacing: 0.02em;
+  }
+}
+
+/* Login form refinements */
+.login__form {
+  label {
+    font-weight: 500;
+    font-size: 0.8125rem;
+    color: #57524a;
+    letter-spacing: 0.01em;
+  }
+
+  .btn {
+    background: #292524;
+    border-color: #292524;
+    color: #f7f4ef;
+
+    &:hover {
+      background: #1c1917;
+      border-color: #1c1917;
+    }
+  }
+}
+
+/* =============================================
+   HEADER — taller to fit logo, no clipping
+   ============================================= */
+
+:root {
+  --app-header-height: 80px !important;
+}
+
+.app-header {
+  height: 80px !important;
+  min-height: 80px !important;
+}
+
+.app-header__content {
+  height: 80px !important;
+  align-items: center;
+  overflow: visible !important;
+}
+
+.app-header__wrapper {
+  align-items: center;
+}
+
+.app-header__step-nav-wrapper {
+  overflow: visible !important;
+  align-items: center;
+}
+
+.app-header__controls-wrapper {
+  overflow: visible !important;
+}
+
+/* =============================================
+   HEADER ICON — Sol De Coral logo 200px
+   ============================================= */
+
+.step-nav {
+  overflow: visible !important;
+  align-items: center;
+}
+
+.step-nav__home {
+  width: 200px !important;
+  height: 60px !important;
+  min-width: 200px !important;
+  flex-shrink: 0 !important;
+  overflow: visible !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+.step-nav__home span {
+  max-width: none !important;
+  overflow: visible !important;
+  width: 200px !important;
+  height: 60px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+.sol-nav-icon {
+  width: 200px !important;
+  height: 60px !important;
+  object-fit: contain !important;
+  display: block !important;
+}
+
+/* =============================================
+   9. DASHBOARD
+   ============================================= */
+
+.dashboard__wrap {
+  h2, h3, h4 {
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
+}
+
+/* =============================================
+   10. TABLE / LIST VIEW
+   ============================================= */
+
+.table {
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.row-1 .cell,
+.table .row:nth-child(even) {
+  background: rgba(247, 244, 239, 0.5);
+}
+
+/* =============================================
+   11. SCROLLBAR — subtle
+   ============================================= */
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c4bcb0;
+  border-radius: 3px;
+
+  &:hover {
+    background: #a8a092;
+  }
+}
